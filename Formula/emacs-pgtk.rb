@@ -50,7 +50,6 @@ class EmacsPgtk < Formula
     ENV.prepend_path "LIBRARY_PATH", libgccjit
     ENV.prepend_path "CPATH", formula_opt_include("libgccjit")
 
-    # https://www.gnu.org/software/emacs/manual/html_node/elisp/Building-Emacs.html#index-site_002dload_002eel
     (buildpath/"lisp/site-load.el").write <<~ELISP
       (setq native-comp-driver-options
             '("-B#{binutils}/bin/" "-B#{glibc}/lib/" "-B#{libgcc}/gcc/" "-L#{libgcc}"))
@@ -73,7 +72,6 @@ class EmacsPgtk < Formula
     rm share/"glib-2.0/schemas/gschemas.compiled"
     rm share/"emacs/site-lisp/subdirs.el"
 
-    # https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html#index-B
     toolchain = libexec/"toolchain"
     { "cc" => "gcc", "c++" => "g++" }.each do |name, driver|
       (toolchain/name).write <<~SH
@@ -87,9 +85,7 @@ class EmacsPgtk < Formula
     (bin/"emacs").write <<~SH
       #!/bin/bash
       export PATH="#{opt_libexec}/toolchain${PATH:+:$PATH}"
-      # https://specifications.freedesktop.org/basedir-spec/latest/#variables
       export XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:#{HOMEBREW_PREFIX}/share"
-      # https://docs.gtk.org/glib/func.set_prgname.html
       exec -a "#{opt_bin}/emacs" "#{bin}/emacs-#{version}" "$@"
     SH
     chmod 0755, bin/"emacs"

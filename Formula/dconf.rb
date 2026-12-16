@@ -12,7 +12,6 @@ class Dconf < Formula
   depends_on :linux
 
   def install
-    # https://mesonbuild.com/Subprojects.html#commandline-options
     system "meson", "setup", "build", "--force-fallback-for=gvdb",
                                       "-Dbash_completion=false", "-Dman=false", "-Dvapi=false",
                                       *std_meson_args
@@ -28,7 +27,6 @@ class Dconf < Formula
     INI
     system bin/"dconf", "compile", testpath/"db", testpath/"db.d"
 
-    # https://manpages.debian.org/testing/dconf-cli/dconf.7.en.html#PROFILES
     (testpath/"profile").write "file-db:#{testpath}/db\n"
 
     (testpath/"dconf.test.gschema.xml").write <<~XML

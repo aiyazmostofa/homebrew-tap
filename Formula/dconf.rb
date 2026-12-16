@@ -5,6 +5,11 @@ class Dconf < Formula
   sha256 "e65c1b7867f836faad9f9ee04acf5c5a6cae2bbc784833fe093207e0cb590248"
   license "LGPL-2.1-or-later"
 
+  bottle do
+    root_url "https://github.com/aiyazmostofa/homebrew-tap/releases/download/dconf-51.0"
+    sha256 cellar: :any, x86_64_linux: "2b3cac20bcec809564dcb01937e084e14551ef93a3f2a37326e0b9245dda5ca6"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => :build

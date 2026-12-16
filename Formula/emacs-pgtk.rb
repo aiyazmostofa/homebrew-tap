@@ -6,6 +6,11 @@ class EmacsPgtk < Formula
   sha256 "1da5790d9580c81932b5bf700633114468da7b3412d69faa767daebf974f4586"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://github.com/aiyazmostofa/homebrew-tap/releases/download/emacs-pgtk-31.1"
+    sha256 x86_64_linux: "e416e82c2d53b7d177a97dca833eb4b898e9703e0e461e2c624640f20cad459b"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "texinfo" => :build
   depends_on "binutils"
